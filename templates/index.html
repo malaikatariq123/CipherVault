@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CipherVault — Secure Encryption &amp; Decryption</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="brand">
+            <span class="brand-icon">&#128274;</span>
+            <span class="brand-name">CipherVault</span>
+        </div>
+        <nav>
+            <a href="{{ url_for('admin_login') }}" class="admin-link">Admin Login</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>Encrypt. Decrypt. Protect.</h1>
+        <p class="hero-subtitle">
+            An educational classical cryptography tool demonstrating the Caesar Cipher.
+            Built for learning encryption fundamentals — not intended for securing real,
+            sensitive, or production data.
+        </p>
+    </section>
+
+    <section class="card main-card">
+        <div class="field-group">
+            <label for="text-input">Message</label>
+            <textarea id="text-input" placeholder="Type or paste your text here..." rows="6"></textarea>
+        </div>
+
+        <div class="field-row">
+            <div class="field-group shift-field">
+                <label for="shift-input">Shift Key</label>
+                <input type="text" id="shift-input" placeholder="e.g. 3" inputmode="numeric">
+            </div>
+        </div>
+
+        <div id="error-message" class="alert alert-error hidden" role="alert"></div>
+
+        <div class="button-row">
+            <button id="encrypt-btn" class="btn btn-primary">Encrypt</button>
+            <button id="decrypt-btn" class="btn btn-secondary">Decrypt</button>
+            <button id="clear-btn" class="btn btn-ghost">Clear</button>
+        </div>
+    </section>
+
+    <section id="output-section" class="card output-card hidden">
+        <div class="output-header">
+            <h2>Result</h2>
+            <span id="status-badge" class="badge"></span>
+        </div>
+
+        <div class="field-group">
+            <label>Output</label>
+            <textarea id="output-text" readonly rows="6"></textarea>
+        </div>
+
+        <div class="output-meta">
+            <span id="meta-operation"></span>
+            <span id="meta-shift"></span>
+        </div>
+
+        <div class="button-row">
+            <button id="copy-btn" class="btn btn-primary">Copy Result</button>
+            <span id="copy-confirm" class="copy-confirm hidden">Copied!</span>
+        </div>
+    </section>
+
+    <section class="card info-card">
+        <h3>How the Caesar Cipher Works</h3>
+        <p>
+            Each letter in the message is shifted a fixed number of positions through the alphabet.
+            For example, with a shift of 3: <code>HELLO</code> becomes <code>KHOOR</code>.
+            Decryption simply reverses the shift. Numbers, spaces, and punctuation are left unchanged.
+        </p>
+        <p class="disclaimer">
+            &#9888;&#65039; The Caesar Cipher is a classical, historically significant cipher used here for
+            educational purposes. It offers no real security by modern standards and can be broken
+            almost instantly &mdash; never use it to protect sensitive information.
+        </p>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>CipherVault · Educational Cryptography Project</p>
+        <p class="developer-credit">
+            Developed by <strong>Malaika Tariq</strong>
+        </p>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — CipherVault</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="{{ url_for('home') }}" class="brand">
+            <span class="brand-icon">&#128274;</span>
+            <span class="brand-name">CipherVault</span>
+        </a>
+        <nav>
+            <a href="{{ url_for('admin_logout') }}" class="admin-link">Log Out</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="dashboard-heading">
+        <h1>Admin Dashboard</h1>
+        <p>Private operation history &mdash; visible only to authenticated administrators.</p>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'error' if category == 'error' else 'success' }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-value">{{ stats.total }}</span>
+            <span class="stat-label">Total Operations</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">{{ stats.encrypts }}</span>
+            <span class="stat-label">Encryptions</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value">{{ stats.decrypts }}</span>
+            <span class="stat-label">Decryptions</span>
+        </div>
+    </section>
+
+    <section class="card filter-card">
+        <form method="GET" action="{{ url_for('admin_dashboard') }}" class="filter-form">
+            <div class="field-group">
+                <label for="search">Search text</label>
+                <input type="text" id="search" name="search" value="{{ current_search }}" placeholder="Search input/output...">
+            </div>
+
+            <div class="field-group">
+                <label for="operation">Operation</label>
+                <select id="operation" name="operation">
+                    <option value="" {{ 'selected' if current_filter == '' }}>All</option>
+                    <option value="encrypt" {{ 'selected' if current_filter == 'encrypt' }}>Encrypt</option>
+                    <option value="decrypt" {{ 'selected' if current_filter == 'decrypt' }}>Decrypt</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Apply</button>
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-ghost">Reset</a>
+        </form>
+    </section>
+
+    <section class="card table-card">
+        <div class="table-card-header">
+            <h2>Operation History</h2>
+            <form method="POST" action="{{ url_for('admin_clear') }}" onsubmit="return confirm('This will permanently delete ALL history records. Continue?');">
+                <input type="hidden" name="confirm" value="yes">
+                <button type="submit" class="btn btn-danger">Clear All History</button>
+            </form>
+        </div>
+
+        <div class="table-scroll">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Date / Time</th>
+                        <th>Operation</th>
+                        <th>Shift</th>
+                        <th>Input</th>
+                        <th>Output</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in history %}
+                    <tr>
+                        <td>{{ row.id }}</td>
+                        <td>{{ row.created_at }}</td>
+                        <td>
+                            <span class="op-badge op-{{ row.operation }}">{{ row.operation }}</span>
+                        </td>
+                        <td>{{ row.shift_key }}</td>
+                        <td class="cell-text">{{ row.input_text }}</td>
+                        <td class="cell-text">{{ row.output_text }}</td>
+                        <td>
+                            <form method="POST" action="{{ url_for('admin_delete', record_id=row.id) }}" onsubmit="return confirm('Delete record #{{ row.id }}?');">
+                                <button type="submit" class="btn btn-danger btn-small">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="empty-row">No records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>CipherVault · Educational Cryptography Project</p>
+        <p class="developer-credit">
+            Developed by <strong>Malaika Tariq</strong>
+        </p>
+    </div>
+</footer>
+
+</body>
+</html>
