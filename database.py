@@ -20,7 +20,12 @@ from datetime import datetime, timezone
 
 # Database lives in /instance so it's easy to gitignore and keep out of source control
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
+
+if os.environ.get("VERCEL"):
+    INSTANCE_DIR = "/tmp"
+else:
+    INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
+
 DB_PATH = os.path.join(INSTANCE_DIR, "ciphervault.db")
 
 
